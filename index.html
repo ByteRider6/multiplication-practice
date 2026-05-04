@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multiplication Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e2f;
+      color: white;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    .game-box {
+      background: #2c2c3e;
+      padding: 30px;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    #question {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 100px;
+      text-align: center;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    #score {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #ffd700;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-box">
+  <h1>Multiplication Game</h1>
+  <div id="question">Loading...</div>
+
+  <input type="number" id="answer" placeholder="Answer">
+  <button onclick="checkAnswer()">Submit</button>
+
+  <div id="result"></div>
+  <div id="score">Score: 0</div>
+</div>
+
+<script>
+  let num1, num2;
+  let score = 0;
+
+  function generateQuestion() {
+    num1 = Math.floor(Math.random() * 8) + 2; // 2–9
+    num2 = Math.floor(Math.random() * 8) + 2; // 2–9
+    document.getElementById("question").innerText = `What is ${num1} × ${num2}?`;
+    document.getElementById("answer").value = "";
+  }
+
+  function checkAnswer() {
+    const userAnswer = Number(document.getElementById("answer").value);
+    const correctAnswer = num1 * num2;
+
+    if (userAnswer === correctAnswer) {
+      document.getElementById("result").innerText = "✅ Correct!";
+      score++;
+    } else {
+      document.getElementById("result").innerText = `❌ Wrong! Answer was ${correctAnswer}`;
+    }
+
+    document.getElementById("score").innerText = `Score: ${score}`;
+    generateQuestion();
+  }
+
+  // Start game
+  generateQuestion();
+</script>
+
+</body>
+</html>
